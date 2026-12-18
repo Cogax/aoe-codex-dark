@@ -130,7 +130,10 @@ final class Dashboard: NSObject, NSApplicationDelegate, NSWindowDelegate, WKNavi
         web.evaluateJavaScript("""
         (() => {
             if (!window.dispatchEvent(new Event('beforeunload', {cancelable: true}))) return true;
-            if ([...document.querySelectorAll('textarea, [role="dialog"] input[type="text"]')].some(t => t.value.length)) return true;
+            // Terminal input helpers keep keyboard context even on an empty dashboard.
+            const inputs = document.querySelectorAll('textarea, [role="dialog"] input[type="text"]');
+            const helpers = '[data-keyboard-proxy], .xterm-helper-textarea, [aria-label="Live terminal input"]';
+            if ([...inputs].some(t => !t.matches(helpers) && t.value.length)) return true;
             return Object.keys(localStorage).some(k =>
                 k === 'aoe-new-session-draft' || k.startsWith('aoe:diff-comments:v1:') ||
                 k.startsWith('acp:draft:') || k.startsWith('terminal:compose-draft:') ||

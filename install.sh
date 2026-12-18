@@ -40,7 +40,7 @@ check_target() {
 }
 
 install_theme() {
-    version=1.1.0
+    version=1.1.1
     local_dir=
     launch=yes
     for arg in "$@"; do
@@ -79,7 +79,7 @@ install_theme() {
 
     asset codex-dark.toml 8f60fd26a644cc54fb9e11c7248bc68400fcf2cfe9865f38cc303723246b5e1a
     asset codex-dark.css af662f7d55c53b5af725d996dde957533b1746cf80428f62e3647443277f09d3
-    asset macos/main.swift f15058f7499d071a00b1eaf8aa814f6c7d0d51ef65fd0c36cccee94614ab5a44
+    asset macos/main.swift 1c891bf0598788eef65cb129eb43c6478b5eeb0b6ea7e18ece19ce168cddf391
     if [[ -e "$palette" ]]; then
         [[ -f "$palette" ]] && cmp -s "$stage/codex-dark.toml" "$palette" ||
             fail "Move your edited $palette aside before installing."
@@ -94,7 +94,7 @@ install_theme() {
     plutil -insert CFBundleExecutable -string AoEDashboard "$plist"
     plutil -insert CFBundleName -string "Agent of Empires" "$plist"
     plutil -insert CFBundlePackageType -string APPL "$plist"
-    plutil -insert CFBundleVersion -string 3 "$plist"
+    plutil -insert CFBundleVersion -string 4 "$plist"
     plutil -insert CFBundleShortVersionString -string "$version" "$plist"
     plutil -insert AoEExecutable -string "$aoe" "$plist"
     plutil -insert NSAppTransportSecurity -json '{"NSAllowsLocalNetworking":true}' "$plist"
